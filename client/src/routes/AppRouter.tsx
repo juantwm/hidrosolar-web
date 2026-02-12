@@ -1,27 +1,19 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
+import LandingPage from "../features/landing/pages/LandingPage";
+import NotFound from "../features/misc/pages/NotFound"; // Ajustá la ruta si dejaste NotFound en otro lado
 
-const queryClient = new QueryClient();
+const AppRouter = () => {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Ruta principal de Hidrosolar */}
+        <Route path="/" element={<LandingPage />} />
+        
+        {/* Ruta 404 por si escriben mal la URL */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </BrowserRouter>
+  );
+};
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
-
-export default App;
+export default AppRouter;
